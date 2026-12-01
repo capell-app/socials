@@ -16,6 +16,8 @@ use Capell\Tests\Fixtures\Models\User;
 use Capell\Tests\Support\InstalledRuntimeParity;
 use Capell\Tests\Support\InstalledRuntimeState;
 use Capell\Tests\Support\InstalledRuntimeTestCase;
+use Filament\Forms\Components\Select;
+use Filament\Schemas\Components\Component as SchemaComponent;
 use Illuminate\Contracts\Auth\Factory;
 use Illuminate\Foundation\Application;
 use Livewire\Livewire;
@@ -90,8 +92,16 @@ it('offers named profiles through the real content builder after fresh or in-pro
                 RefreshInstalledPackageRuntimeAction::run($package);
             }
 
-            $component = Livewire::test(SocialsBuilderForm::class, ['siteId' => $site->getKey(), 'state' => ['profile_ids' => []]])
-                ->assertSee('Installed studio team');
+            $component = Livewire::test(SocialsBuilderForm::class, ['siteId' => $site->getKey(), 'state' => ['profile_ids' => []]]);
+            // Filament 5.12 fetches closure options when the dropdown opens rather than rendering them,
+            // so assert the options the profile picker offers instead of the initial HTML.
+            $form = $component->instance();
+            throw_unless($form instanceof SocialsBuilderForm, RuntimeException::class, 'Expected the socials builder form.');
+            $profilePicker = $form->form->getComponent(
+                static fn (SchemaComponent $field): bool => $field instanceof Select && $field->getName() === 'profile_ids',
+            );
+            throw_unless($profilePicker instanceof Select, RuntimeException::class, 'Expected the socials profile picker.');
+            expect($profilePicker->getOptions()[$profile->id] ?? '')->toContain('Installed studio team');
             $key = array_key_first($component->get('data.blocks'));
             $component->set("data.blocks.{$key}.data.profile_ids", [$profile->getKey()])->call('save')->assertHasNoErrors();
             expect(array_values($component->get('saved.blocks'))[0]['data']['profile_ids'])->toBe([$profile->id]);

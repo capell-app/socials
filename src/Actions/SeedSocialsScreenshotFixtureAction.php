@@ -35,7 +35,7 @@ final class SeedSocialsScreenshotFixtureAction
         $actor = $actorModel::query()->where('email', $email)->sole();
         throw_unless(
             $actor instanceof Authenticatable && $actor instanceof FilamentUser
-                && $actor->canAccessPanel(Filament::getPanel('admin')),
+                && $actor->canAccessPanel(Filament::getPanel('admin') ?? throw new RuntimeException('Socials screenshots need the admin panel.')),
             RuntimeException::class,
             'The configured Socials screenshot actor cannot access the admin panel.',
         );

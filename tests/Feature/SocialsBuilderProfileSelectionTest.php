@@ -9,6 +9,9 @@ use Capell\Socials\Data\SocialFollowWidgetConfigData;
 use Capell\Socials\Models\SocialProfile;
 use Capell\Socials\Tests\Fixtures\SocialsBuilderForm;
 use Capell\Tests\Fixtures\Models\User;
+use Filament\Forms\Components\Select;
+use Illuminate\Support\Arr;
+use Livewire\Features\SupportTesting\Testable;
 use Livewire\Livewire;
 
 beforeEach(function (): void {
@@ -31,13 +34,29 @@ beforeEach(function (): void {
     ]);
 });
 
+/**
+ * The labels the editor's profile picker offers, one per line, each "Network · label · URL". Filament renders a multiple
+ * Select's options in its JavaScript, not in the initial HTML, so they are read from the visible picker of the given block.
+ */
+function socialsProfileOptions(Testable $component, string $blockKey): string
+{
+    $form = $component->instance();
+    expect($form)->toBeInstanceOf(SocialsBuilderForm::class);
+    $statePath = "data.blocks.{$blockKey}.data.profile_ids";
+    $select = $form instanceof SocialsBuilderForm ? $form->form->getComponent(
+        static fn (mixed $field): bool => $field instanceof Select && $field->getStatePath() === $statePath,
+    ) : null;
+    expect($select)->toBeInstanceOf(Select::class, 'The profile picker is not shown for ' . $statePath);
+
+    return $select instanceof Select ? implode("\n", array_filter(Arr::flatten($select->getOptions()), is_string(...))) : '';
+}
+
 it('offers named current site choices and renders only the selected public destination', function (): void {
     $component = Livewire::test(SocialsBuilderForm::class, ['siteId' => $this->siteA->getKey()]);
     $key = array_key_first($component->get('data.blocks'));
-    $component->set("data.blocks.{$key}.data.profile_selection", 'choose')
-        ->assertSee('Studio team')
-        ->assertDontSee('Foreign team sentinel')
-        ->set("data.blocks.{$key}.data.profile_ids", [(string) $this->profileA->id])
+    $component->set("data.blocks.{$key}.data.profile_selection", 'choose');
+    expect(socialsProfileOptions($component, $key))->toContain('Studio team')->not->toContain('Foreign team sentinel');
+    $component->set("data.blocks.{$key}.data.profile_ids", [(string) $this->profileA->id])
         ->call('save')->assertHasNoErrors();
     $state = array_values($component->get('saved.blocks'))[0]['data'];
     expect($state['profile_ids'])->toBe([$this->profileA->id]);
@@ -100,8 +119,9 @@ it('takes the owning page site ahead of another editor context site', function (
     $page = Page::factory()->create(['site_id' => $this->siteA->getKey()]);
     $component = Livewire::test(SocialsBuilderForm::class, [
         'siteId' => $this->siteB->getKey(), 'pageId' => $page->getKey(), 'state' => ['profile_ids' => []],
-    ])->assertSee('Studio team')->assertDontSee('Foreign team sentinel');
+    ]);
     $key = array_key_first($component->get('data.blocks'));
+    expect(socialsProfileOptions($component, $key))->toContain('Studio team')->not->toContain('Foreign team sentinel');
     $component->set("data.blocks.{$key}.data.profile_ids", [$this->profileA->getKey()])->call('save')->assertHasNoErrors();
     expect(array_values($component->get('saved.blocks'))[0]['data']['profile_ids'])->toBe([$this->profileA->id]);
 });
