@@ -29,6 +29,7 @@ Socials is an **Available** Capell package in the **Capell Essentials** product 
 - `packages/socials/database/migrations/2026_07_16_000002_create_social_site_preferences_table.php`
 - `packages/socials/database/migrations/2026_08_31_000001_add_share_networks_customised_to_social_site_preferences.php`
 - `packages/socials/database/migrations/2026_09_07_000002_make_share_network_keys_nullable.php`
+- `packages/socials/database/migrations/2026_12_06_000001_shorten_prefixed_socials_index_names.php`
 
 ### Models
 
@@ -122,7 +123,7 @@ Socials is an **Available** Capell package in the **Capell Essentials** product 
 - Required tables: `social_profiles`, `social_site_preferences`.
 - Models: `SocialProfile`, `SocialSitePreferences`.
 - Core record references in migrations: `sites via site_id`.
-- Migration files: `2026_07_16_000001_create_social_profiles_table.php`, `2026_07_16_000002_create_social_site_preferences_table.php`, `2026_08_31_000001_add_share_networks_customised_to_social_site_preferences.php`, `2026_09_07_000002_make_share_network_keys_nullable.php`.
+- Migration files: `2026_07_16_000001_create_social_profiles_table.php`, `2026_07_16_000002_create_social_site_preferences_table.php`, `2026_08_31_000001_add_share_networks_customised_to_social_site_preferences.php`, `2026_09_07_000002_make_share_network_keys_nullable.php`, `2026_12_06_000001_shorten_prefixed_socials_index_names.php`.
 - Migration impact: run host migrations through the package install flow before opening package surfaces.
 - Deletion/retention behaviour: migrations declare cascade-on-delete relationships; no timed pruning or retention schedule is declared in `capell.json`.
 

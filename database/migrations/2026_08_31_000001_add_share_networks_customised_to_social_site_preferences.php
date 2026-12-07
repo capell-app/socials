@@ -78,9 +78,10 @@ return new class extends Migration
         }
 
         Schema::create(TableName::resolve(self::MARKER_TABLE), function (Blueprint $table): void {
-            $table->unsignedBigInteger('preference_id')->primary();
+            $table->unsignedBigInteger('preference_id');
+            $table->primary('preference_id', TableName::index(self::MARKER_TABLE, 'preference_id', 'primary'));
             $table->unsignedBigInteger('site_id')->index();
-            $table->uuid('table_generation')->index();
+            $table->uuid('table_generation')->index(TableName::index(self::MARKER_TABLE, 'table_generation', 'index'));
             $table->string('row_fingerprint', 64);
             $table->boolean('customised');
         });

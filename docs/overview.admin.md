@@ -6,7 +6,7 @@ The package does not add social links to a theme automatically. It also avoids s
 
 ## Where to find it
 
-Open **Growth > Socials**. You need the install-generated `View:SocialsPage` permission, and the **Site** selector only lists sites your account is allowed to manage.
+Open **Marketing > Socials**. You need the install-generated `View:SocialsPage` permission, and the **Site** selector only lists sites your account is allowed to manage.
 
 ## Configure a site
 

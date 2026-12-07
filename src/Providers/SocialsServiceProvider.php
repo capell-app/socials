@@ -47,6 +47,7 @@ final class SocialsServiceProvider extends AbstractPackageServiceProvider
                 '2026_07_16_000002_create_social_site_preferences_table',
                 '2026_08_31_000001_add_share_networks_customised_to_social_site_preferences',
                 '2026_09_07_000002_make_share_network_keys_nullable',
+                '2026_12_06_000001_shorten_prefixed_socials_index_names',
             ]);
     }
 
