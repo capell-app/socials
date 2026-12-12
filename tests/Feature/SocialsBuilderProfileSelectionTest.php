@@ -63,7 +63,7 @@ it('offers named current site choices and renders only the selected public desti
     $rendered = BuildFollowSocialRenderDataAction::run($this->siteA, 'en', SocialFollowWidgetConfigData::fromState($state));
     $html = view('capell-socials::blocks.socials', ['renderData' => $rendered])->render();
     expect($html)->toContain('https://linkedin.com/in/capell')
-        ->not->toContain('foreign-team', 'profile_ids', 'site_id', 'wire:', 'data-model-id');
+        ->not->toContain('foreign-team')->not->toContain('profile_ids')->not->toContain('site_id')->not->toContain('wire:')->not->toContain('data-model-id');
 });
 
 it('preserves inherited all and intentional empty selections through form hydration and saving', function (?array $ids): void {

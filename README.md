@@ -11,7 +11,7 @@ Before editors can use it, a developer runs the install command once on the serv
 Clicking a share link opens the visitor's own network to finish the post, with the page's address filled in, plus its title on networks that take one.
 
 - **Price and availability:** Check current availability and price on the [Capell Marketplace listing](https://capell.app/marketplace/extensions/socials).
-- **Licence:** Check the licence terms on the [Capell Marketplace listing](https://capell.app/marketplace/extensions/socials).
+- **Licence:** Published under MIT in `composer.json`.
 - **Requires:** `PHP ^8.4`, `capell-app/admin ^1.0.79`, `capell-app/block-library ^1.0`, `capell-app/core ^1.0.87`, `capell-app/frontend ^1.0.79`, `laravel/framework ^12.61.1|^13.12.0`, `lorisleiva/laravel-actions ^2.8`, `spatie/laravel-package-tools ^1.14.1`.
 - **Install:** `composer require capell-app/socials:@beta`.
 
