@@ -4,7 +4,7 @@
     "generatedFor": "shared-capell-screenshot-runner",
     "provenancePolicy": "runner-only-v1",
     "requiresInstalledPackage": true,
-    "composerRequires": ["capell-app/socials", "capell-app/block-library"],
+    "composerRequires": ["capell-app/socials", "capell-app/layout-builder"],
     "fixtureCommands": ["capell:socials-screenshot-fixture"],
     "outputDirectory": "packages/socials/docs/screenshots",
     "entries": [

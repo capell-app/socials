@@ -5,7 +5,7 @@
         "default": {
             "source": {
                 "ref": "HEAD",
-                "commit": "2b2e4177c58ad055257fd5ba5a5b0fb9ba66c6d5",
+                "commit": "3f6dd018def9e4c4901a7d5936ced47e23750a8b",
                 "providers": {
                     "Providers/AdminServiceProvider.php": "ca295755e4a3bee352d39dd8170a3a73cfb4f8b2f53977cc027caa1093bab89a",
                     "Providers/MigrationMetadataServiceProvider.php": "891758a42a8c8ba8f0ab9ee6a746f2554e45dbc4d759816c1c05b0d6d75ff6e6",
@@ -385,7 +385,7 @@
                                                     "Capell\\BlockLibrary\\Data\\BlockVariantKey",
                                                     []
                                                 ],
-                                                "labelKey": "capell-block-library::blocks.variants.default",
+                                                "labelKey": "capell-layout-builder::blocks.variants.default",
                                                 "responsiveFallback": []
                                             }
                                         ]
@@ -988,7 +988,7 @@
                                                     "Capell\\BlockLibrary\\Data\\BlockVariantKey",
                                                     []
                                                 ],
-                                                "labelKey": "capell-block-library::blocks.variants.default",
+                                                "labelKey": "capell-layout-builder::blocks.variants.default",
                                                 "responsiveFallback": []
                                             }
                                         ]

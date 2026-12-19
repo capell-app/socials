@@ -20,7 +20,7 @@
             "capell-app/core",
             "capell-app/admin",
             "capell-app/frontend",
-            "capell-app/block-library"
+            "capell-app/layout-builder"
         ],
         "supports": [],
         "conflicts": []
