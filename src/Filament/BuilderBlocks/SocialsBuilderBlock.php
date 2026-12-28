@@ -74,6 +74,7 @@ final class SocialsBuilderBlock implements FilamentBuilderBlock, FilamentWidget
                     ->visible(static fn (Get $get): bool => $get('mode') === 'follow' && $get('profile_selection') === 'choose'),
                 Repeater::make('custom_links')
                     ->label(__('capell-socials::socials.widget.custom_links'))
+                    ->defaultItems(0)
                     ->schema([
                         TextInput::make('label')->required()->maxLength(120),
                         TextInput::make('url')->required()->url()->maxLength(2048),

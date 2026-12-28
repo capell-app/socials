@@ -102,7 +102,8 @@ final class ImportLegacySocialProfilesAction
 
             $type = is_string($legacyLink['type'] ?? null) ? $legacyLink['type'] : null;
             $url = is_string($legacyLink['url'] ?? null) ? trim($legacyLink['url']) : '';
-            $label = is_string($legacyLink['name'] ?? null) ? trim($legacyLink['name']) : null;
+            // The site form keeps the words of a link as its title.
+            $label = $this->firstFilled($legacyLink['name'] ?? null, $legacyLink['title'] ?? null);
 
             if ($url === '') {
                 continue;
@@ -111,7 +112,10 @@ final class ImportLegacySocialProfilesAction
             $network = $type === null ? null : $this->networkRegistry->get($type);
 
             if ($network === null) {
-                if ($label === null || $label === '') {
+                // Without words of its own the footer named such a link by its kind or its host.
+                $label ??= $this->firstFilled($type, parse_url($url, PHP_URL_HOST));
+
+                if ($label === null) {
                     $skipped[] = sprintf('Skipped unlabeled custom legacy social link for site %d.', $siteId);
 
                     continue;
@@ -143,7 +147,7 @@ final class ImportLegacySocialProfilesAction
             }
 
             $configuredNetworks[$network->key] = true;
-            $profiles[] = ['network_key' => $network->key, 'profile_value' => $normalized->url, 'custom_label' => $label ?: null];
+            $profiles[] = ['network_key' => $network->key, 'profile_value' => $normalized->url, 'custom_label' => $label];
         }
 
         if (! isset($configuredNetworks['x'])) {
@@ -162,5 +166,16 @@ final class ImportLegacySocialProfilesAction
         }
 
         return $profiles;
+    }
+
+    private function firstFilled(mixed ...$values): ?string
+    {
+        foreach ($values as $value) {
+            if (is_string($value) && trim($value) !== '') {
+                return trim($value);
+            }
+        }
+
+        return null;
     }
 }

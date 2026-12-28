@@ -39,6 +39,7 @@ Socials is an **Available** Capell package in the **Capell Essentials** product 
 ### Filament classes
 
 - `SocialsBuilderBlock`
+- `SocialsSiteSchemaExtender`
 - `SocialsPage`
 
 ### Extension contracts
@@ -52,6 +53,7 @@ Socials is an **Available** Capell package in the **Capell Essentials** product 
 ### Actions
 
 - `BuildFollowSocialRenderDataAction`
+- `BuildFooterSocialLinksAction`
 - `BuildShareLinksAction`
 - `BuildShareSocialRenderDataAction`
 - `ImportLegacySocialProfilesAction`

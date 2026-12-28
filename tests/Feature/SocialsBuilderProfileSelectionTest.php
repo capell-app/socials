@@ -5,10 +5,16 @@ declare(strict_types=1);
 use Capell\Core\Models\Page;
 use Capell\Core\Models\Site;
 use Capell\Socials\Actions\BuildFollowSocialRenderDataAction;
+use Capell\Socials\Actions\BuildShareSocialRenderDataAction;
+use Capell\Socials\Contracts\SocialNetworkRegistry;
+use Capell\Socials\Data\SharePageContextData;
 use Capell\Socials\Data\SocialFollowWidgetConfigData;
+use Capell\Socials\Data\SocialShareWidgetConfigData;
 use Capell\Socials\Models\SocialProfile;
 use Capell\Socials\Tests\Fixtures\SocialsBuilderForm;
 use Capell\Tests\Fixtures\Models\User;
+use Capell\Tests\Support\LaravelDefaultCache;
+use Filament\Actions\Testing\TestAction;
 use Filament\Forms\Components\Select;
 use Illuminate\Support\Arr;
 use Livewire\Features\SupportTesting\Testable;
@@ -124,4 +130,32 @@ it('takes the owning page site ahead of another editor context site', function (
     expect(socialsProfileOptions($component, $key))->toContain('Studio team')->not->toContain('Foreign team sentinel');
     $component->set("data.blocks.{$key}.data.profile_ids", [$this->profileA->getKey()])->call('save')->assertHasNoErrors();
     expect(array_values($component->get('saved.blocks'))[0]['data']['profile_ids'])->toBe([$this->profileA->id]);
+});
+
+it('shows follow and share links again from a cache that keeps no objects', function (): void {
+    LaravelDefaultCache::use();
+    $followConfig = SocialFollowWidgetConfigData::fromState([
+        'heading' => 'Follow us',
+        'custom_links' => [['label' => 'Community', 'url' => 'https://example.test/community']],
+    ]);
+    $shareConfig = SocialShareWidgetConfigData::fromState(['heading' => 'Share'], resolve(SocialNetworkRegistry::class));
+    $page = new SharePageContextData('https://example.test/article', 'An article', 'en');
+
+    $follow = BuildFollowSocialRenderDataAction::run($this->siteA, 'en', $followConfig);
+    $share = BuildShareSocialRenderDataAction::run($this->siteA, $page, $shareConfig);
+
+    expect($follow->profiles)->toHaveCount(2)
+        ->and($share->links)->not->toBeEmpty()
+        ->and(BuildFollowSocialRenderDataAction::run($this->siteA, 'en', $followConfig))->toEqual($follow)
+        ->and(BuildShareSocialRenderDataAction::run($this->siteA, $page, $shareConfig))->toEqual($share);
+});
+
+it('starts a new block without an empty link that must be filled in', function (): void {
+    $component = Livewire::test(SocialsBuilderForm::class, ['siteId' => $this->siteA->getKey()])->set('data.blocks', []);
+    $component->callAction(TestAction::make('add')->schemaComponent('blocks')->arguments(['block' => 'socials']));
+
+    $block = array_values($component->get('data.blocks'))[0];
+
+    expect($block['type'])->toBe('socials')->and($block['data']['custom_links'])->toBe([]);
+    $component->call('save')->assertHasNoErrors();
 });

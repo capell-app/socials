@@ -7,6 +7,8 @@ namespace Capell\Socials\Tests\Fixtures;
 use Capell\Admin\Filament\Components\Forms\Editor\ContentBuilder;
 use Capell\Core\Models\Page;
 use Capell\Core\Models\Site;
+use Filament\Actions\Concerns\InteractsWithActions;
+use Filament\Actions\Contracts\HasActions;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Schemas\Schema;
@@ -14,8 +16,9 @@ use Illuminate\Contracts\View\View;
 use Livewire\Component;
 
 /** @property Schema $form */
-final class SocialsBuilderForm extends Component implements HasForms
+final class SocialsBuilderForm extends Component implements HasActions, HasForms
 {
+    use InteractsWithActions;
     use InteractsWithForms;
 
     public Site $site;

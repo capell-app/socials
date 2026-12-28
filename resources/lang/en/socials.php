@@ -46,6 +46,9 @@ return [
         'center' => 'Centre',
         'end' => 'End',
     ],
+    'site_form' => [
+        'moved' => 'Social links are kept on the Socials screen. What you show there is what visitors see.',
+    ],
     'admin' => [
         'navigation' => 'Socials',
         'title' => 'Social profiles and sharing',

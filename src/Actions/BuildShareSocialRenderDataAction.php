@@ -8,6 +8,7 @@ use Capell\Core\Models\Site;
 use Capell\Frontend\Contracts\FrontendContextReader;
 use Capell\Socials\Contracts\SocialNetworkRegistry;
 use Capell\Socials\Data\PreparedSocialSiteData;
+use Capell\Socials\Data\ShareLinkData;
 use Capell\Socials\Data\SharePageContextData;
 use Capell\Socials\Data\SocialShareRenderData;
 use Capell\Socials\Data\SocialShareWidgetConfigData;
@@ -22,7 +23,12 @@ use Illuminate\Support\Facades\Cache;
 use Lorisleiva\Actions\Concerns\AsFake;
 use Lorisleiva\Actions\Concerns\AsObject;
 
-/** @method static SocialShareRenderData run(Site $site, SharePageContextData $context, SocialShareWidgetConfigData $config) */
+/**
+ * @phpstan-type CachedLink array{networkKey: string, label: string, icon: string, url: string}
+ * @phpstan-type CachedShare array{labelStyle: string, openInNewTab: bool, links: list<CachedLink>}
+ *
+ * @method static SocialShareRenderData run(Site $site, SharePageContextData $context, SocialShareWidgetConfigData $config)
+ */
 final class BuildShareSocialRenderDataAction
 {
     use AsFake;
@@ -45,7 +51,7 @@ final class BuildShareSocialRenderDataAction
 
         $siteId = SocialSiteId::from($site);
         $cacheKey = sprintf(
-            'capell-socials:share:%d:%s:%d:%s:%s:%s:%s',
+            'capell-socials:share:v2-array:%d:%s:%d:%s:%s:%s:%s',
             $siteId,
             $context->locale,
             $this->cacheEpoch->current($siteId),
@@ -55,22 +61,34 @@ final class BuildShareSocialRenderDataAction
             SocialNetworkRegistrySignature::for($this->networkRegistry, $context->locale),
         );
 
-        return Cache::rememberForever($cacheKey, function () use ($site, $context, $config): SocialShareRenderData {
+        // Plain values, not the render data itself: Laravel's default cache setting cannot read an object back.
+        /** @var CachedShare $cached */
+        $cached = Cache::rememberForever($cacheKey, function () use ($site, $context, $config): array {
             $preferences = SocialSitePreferences::query()->firstWhere('site_id', $site->getKey())
                 ?? new SocialSitePreferences;
             $networkKeys = $config->networkKeys ?? (($preferences->share_networks_customised ?? false)
                 ? $preferences->share_network_keys
                 : SocialSitePreferencesData::recommendedShareNetworkKeys($this->networkRegistry));
-            $links = BuildShareLinksAction::run($context, $networkKeys, $this->networkRegistry)->links;
 
-            return new SocialShareRenderData(
-                heading: $config->heading,
-                labelStyle: $config->labelStyle ?? $preferences->share_label_style,
-                openInNewTab: $config->openInNewTab ?? $preferences->share_open_in_new_tab,
-                alignment: $config->alignment,
-                links: $links,
-            );
+            return [
+                'labelStyle' => ($config->labelStyle ?? $preferences->share_label_style)->value,
+                'openInNewTab' => $config->openInNewTab ?? $preferences->share_open_in_new_tab,
+                'links' => array_map(static fn (ShareLinkData $link): array => [
+                    'networkKey' => $link->networkKey,
+                    'label' => $link->label,
+                    'icon' => $link->icon,
+                    'url' => $link->url,
+                ], BuildShareLinksAction::run($context, $networkKeys, $this->networkRegistry)->links),
+            ];
         });
+
+        return new SocialShareRenderData(
+            heading: $config->heading,
+            labelStyle: SocialLabelStyle::from($cached['labelStyle']),
+            openInNewTab: $cached['openInNewTab'],
+            alignment: $config->alignment,
+            links: array_map(static fn (array $link): ShareLinkData => new ShareLinkData($link['networkKey'], $link['label'], $link['icon'], $link['url']), $cached['links']),
+        );
     }
 
     public function preview(

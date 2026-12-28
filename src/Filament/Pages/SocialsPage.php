@@ -6,6 +6,7 @@ namespace Capell\Socials\Filament\Pages;
 
 use BackedEnum;
 use Capell\Admin\Enums\NavigationGroupEnum;
+use Capell\Admin\Support\Permissions\CapellAbility;
 use Capell\Admin\Support\SiteScope;
 use Capell\Core\Models\Language;
 use Capell\Core\Models\Page as ContentPage;
@@ -102,7 +103,7 @@ final class SocialsPage extends Page implements HasForms
     #[Override]
     public static function canAccess(): bool
     {
-        return auth()->user()?->can(self::VIEW_PERMISSION) ?? false;
+        return CapellAbility::allows(self::VIEW_PERMISSION);
     }
 
     #[Override]

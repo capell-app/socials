@@ -5,9 +5,9 @@
         "default": {
             "source": {
                 "ref": "HEAD",
-                "commit": "3f6dd018def9e4c4901a7d5936ced47e23750a8b",
+                "commit": "6fa4342c721aeaf7fb532145c023c91e31a6fec7",
                 "providers": {
-                    "Providers/AdminServiceProvider.php": "ca295755e4a3bee352d39dd8170a3a73cfb4f8b2f53977cc027caa1093bab89a",
+                    "Providers/AdminServiceProvider.php": "b7bfe20440e9c81860fbbc49852680104709fee564cfc686122794dcc5410c0e",
                     "Providers/MigrationMetadataServiceProvider.php": "891758a42a8c8ba8f0ab9ee6a746f2554e45dbc4d759816c1c05b0d6d75ff6e6",
                     "Providers/SocialsServiceProvider.php": "fbd3b49d1fc4df88f35a40c3c3328485e3a5e31e64ca20f7bb86f6a018f00f15"
                 },
@@ -698,6 +698,9 @@
                     ],
                     "capell.frontend.runtime-manifest-contributor": [
                         "Capell\\Socials\\Support\\SocialsFrontendRuntimeManifestContributor"
+                    ],
+                    "capell.site_schema.extenders": [
+                        "Capell\\Socials\\Filament\\Extenders\\SocialsSiteSchemaExtender"
                     ]
                 },
                 "tags": {
@@ -706,6 +709,9 @@
                     ],
                     "capell.frontend.runtime-manifest-contributor": [
                         "Capell\\Socials\\Support\\SocialsFrontendRuntimeManifestContributor"
+                    ],
+                    "capell.site_schema.extenders": [
+                        "Capell\\Socials\\Filament\\Extenders\\SocialsSiteSchemaExtender"
                     ]
                 },
                 "views": {

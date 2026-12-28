@@ -45,6 +45,9 @@ return [
         'center' => 'Mitte',
         'end' => 'Ende',
     ],
+    'site_form' => [
+        'moved' => 'Die Social-Media-Links stehen jetzt auf der Seite „Soziale Netzwerke“. Besucher sehen, was Sie dort anzeigen.',
+    ],
     'admin' => [
         'navigation' => 'Soziale Netzwerke',
         'title' => 'Social-Media-Profile und Teilen',
