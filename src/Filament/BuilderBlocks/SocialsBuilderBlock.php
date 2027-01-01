@@ -42,11 +42,11 @@ final class SocialsBuilderBlock implements FilamentBuilderBlock, FilamentWidget
         return Block::make(self::getBuilderBlockName())
             ->label(__('capell-socials::socials.widget.label'))
             ->schema([
-                Select::make('mode')->options(['follow' => __('capell-socials::socials.widget.follow'), 'share' => __('capell-socials::socials.widget.share')])->default('follow')->required()->live(),
-                TextInput::make('heading')->maxLength(120),
-                Select::make('label_style')->options(['inherit' => __('capell-socials::socials.widget.inherit'), 'icons' => __('capell-socials::socials.widget.icons'), 'labels' => __('capell-socials::socials.widget.labels'), 'icons_and_labels' => __('capell-socials::socials.widget.icons_and_labels')])->default('inherit')->required(),
-                Select::make('link_target')->options(['inherit' => __('capell-socials::socials.widget.inherit'), 'same_tab' => __('capell-socials::socials.widget.same_tab'), 'new_tab' => __('capell-socials::socials.widget.new_tab')])->default('inherit')->required(),
-                Select::make('alignment')->options(['start' => __('capell-socials::socials.widget.start'), 'center' => __('capell-socials::socials.widget.center'), 'end' => __('capell-socials::socials.widget.end')])->default('start')->required(),
+                Select::make('mode')->label(__('capell-socials::socials.widget.mode'))->options(['follow' => __('capell-socials::socials.widget.follow'), 'share' => __('capell-socials::socials.widget.share')])->default('follow')->required()->live(),
+                TextInput::make('heading')->label(__('capell-socials::socials.widget.heading'))->maxLength(120),
+                Select::make('label_style')->label(__('capell-socials::socials.widget.label_style'))->options(['inherit' => __('capell-socials::socials.widget.inherit'), 'icons' => __('capell-socials::socials.widget.icons'), 'labels' => __('capell-socials::socials.widget.labels'), 'icons_and_labels' => __('capell-socials::socials.widget.icons_and_labels')])->default('inherit')->required(),
+                Select::make('link_target')->label(__('capell-socials::socials.widget.link_target'))->options(['inherit' => __('capell-socials::socials.widget.inherit'), 'same_tab' => __('capell-socials::socials.widget.same_tab'), 'new_tab' => __('capell-socials::socials.widget.new_tab')])->default('inherit')->required(),
+                Select::make('alignment')->label(__('capell-socials::socials.widget.alignment'))->options(['start' => __('capell-socials::socials.widget.start'), 'center' => __('capell-socials::socials.widget.center'), 'end' => __('capell-socials::socials.widget.end')])->default('start')->required(),
                 Select::make('profile_selection')
                     ->label(__('capell-socials::socials.widget.profile_selection'))
                     ->options(['all' => __('capell-socials::socials.widget.profiles_all'), 'choose' => __('capell-socials::socials.widget.profiles_choose')])
@@ -76,14 +76,17 @@ final class SocialsBuilderBlock implements FilamentBuilderBlock, FilamentWidget
                     ->label(__('capell-socials::socials.widget.custom_links'))
                     ->defaultItems(0)
                     ->schema([
-                        TextInput::make('label')->required()->maxLength(120),
-                        TextInput::make('url')->required()->url()->maxLength(2048),
+                        TextInput::make('label')->label(__('capell-socials::socials.widget.custom_link_label'))->required()->maxLength(120),
+                        TextInput::make('url')->label(__('capell-socials::socials.widget.custom_link_url'))->required()->url()->maxLength(2048),
                     ])
                     ->visible(static fn (Get $get): bool => $get('mode') === 'follow')
                     ->maxItems(10),
                 Select::make('share_network_keys')
                     ->label(__('capell-socials::socials.widget.share_network_keys'))
+                    ->helperText(__('capell-socials::socials.widget.share_network_keys_help'))
                     ->multiple()
+                    // An empty list would mean "share nowhere". Nothing chosen means the networks of the site.
+                    ->dehydrateStateUsing(static fn (mixed $state): ?array => is_array($state) && $state !== [] ? $state : null)
                     ->options(static fn (): array => collect(resolve(SocialNetworkRegistry::class)->all())
                         ->filter(static fn ($network): bool => $network->supports(SocialNetworkCapability::Share))
                         ->mapWithKeys(static fn ($network): array => [$network->key => $network->resolveLabel()])

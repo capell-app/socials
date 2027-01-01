@@ -195,6 +195,11 @@
         ],
         "screenshots": [
             {
+                "path": "docs/screenshots/socials-close-up.webp",
+                "alt": "Social settings with the recommended share networks picked out: X, Facebook, LinkedIn, Pinterest, WhatsApp and Bluesky.",
+                "caption": "Choose the networks visitors can follow you on and share your pages to."
+            },
+            {
                 "path": "docs/assets/marketplace/extension-card.svg",
                 "alt": "Dark Socials card with a green circle and plus sign and the words Trusted profiles and sharing",
                 "caption": "Simple listing artwork for the package, not a working screen."

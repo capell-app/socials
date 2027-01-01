@@ -11,12 +11,17 @@ use InvalidArgumentException;
 
 final readonly class NetworkProfileNormalizer implements SocialProfileNormalizer, SocialProfileValidator
 {
-    /** @param list<string> $hosts */
+    /**
+     * @param  list<string>  $hosts
+     * @param  list<string>  $otherPathPrefixes  other addresses a profile can have, such as a company's page. A handle
+     *                                           alone always gets $pathPrefix.
+     */
     public function __construct(
         private array $hosts,
         private string $canonicalHost,
         private string $pathPrefix = '',
         private bool $allowHandle = true,
+        private array $otherPathPrefixes = [],
     ) {}
 
     public function normalize(string $value): NormalizedSocialProfileData
@@ -105,11 +110,13 @@ final readonly class NetworkProfileNormalizer implements SocialProfileNormalizer
             return rtrim(ltrim($path, '/'), '/');
         }
 
-        if (! str_starts_with($path, $this->pathPrefix)) {
-            throw new InvalidArgumentException('The social profile URL is invalid.');
+        foreach ([$this->pathPrefix, ...$this->otherPathPrefixes] as $prefix) {
+            if (str_starts_with($path, $prefix)) {
+                return rtrim(substr($path, strlen($prefix)), '/');
+            }
         }
 
-        return rtrim(substr($path, strlen($this->pathPrefix)), '/');
+        throw new InvalidArgumentException('The social profile URL is invalid.');
     }
 
     private function queryAndFragment(string $url): string

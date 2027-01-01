@@ -124,9 +124,11 @@ it('declares the shipped Socials package surfaces and Marketplace assets', funct
         'docs/screenshots/socials-follow-widget.png',
         'docs/screenshots/socials-share-widget.png',
         'docs/screenshots/socials-registry-extension.png',
+        'docs/screenshots/socials-close-up.webp',
     ])->and(array_column($screenshots, 'path'))->toBe([
+        'docs/screenshots/socials-close-up.webp',
         'docs/assets/marketplace/extension-card.svg',
-        ...$galleryPaths,
+        ...array_diff($galleryPaths, ['docs/screenshots/socials-close-up.webp']),
     ]);
 
     $previewEntry = collect($contractEntries)

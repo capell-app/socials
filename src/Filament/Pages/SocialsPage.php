@@ -132,7 +132,9 @@ final class SocialsPage extends Page implements HasForms
 
     public function mount(): void
     {
-        $site = $this->sites()->first();
+        $sites = $this->sites();
+        // A site's own page leads here with its number. One this person may not open is not among these.
+        $site = $sites->find(SocialSiteId::fromInput(request()->query('site'))) ?? $sites->first();
 
         $this->loadSite($site instanceof Site ? (string) SocialSiteId::from($site) : null);
     }

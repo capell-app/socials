@@ -159,3 +159,12 @@ it('starts a new block without an empty link that must be filled in', function (
     expect($block['type'])->toBe('socials')->and($block['data']['custom_links'])->toBe([]);
     $component->call('save')->assertHasNoErrors();
 });
+
+it('shares on the networks of the site when the block names none', function (): void {
+    $component = Livewire::test(SocialsBuilderForm::class, ['siteId' => $this->siteA->getKey(), 'state' => ['mode' => 'share']])
+        ->call('save')->assertHasNoErrors();
+    $state = array_values($component->get('saved.blocks'))[0]['data'];
+    $config = SocialShareWidgetConfigData::fromState($state, resolve(SocialNetworkRegistry::class));
+
+    expect(BuildShareSocialRenderDataAction::run($this->siteA, new SharePageContextData('https://example.test/article', 'An article', 'en'), $config)->links)->not->toBeEmpty();
+});

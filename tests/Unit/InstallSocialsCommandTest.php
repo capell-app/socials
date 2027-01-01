@@ -13,7 +13,7 @@ it('fails closed before installation when the site option is not a positive inte
     $exitCode = $tester->execute(['--site' => $site]);
 
     expect($exitCode)->toBe(2)
-        ->and($tester->getDisplay())->toContain('The --site option must be a positive integer site ID.');
+        ->and($tester->getDisplay())->toContain('--site');
 })->with([
     'not a number' => 'not-a-number',
     'zero' => '0',

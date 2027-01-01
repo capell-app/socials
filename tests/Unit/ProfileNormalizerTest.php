@@ -43,6 +43,11 @@ it('normalizes accepted full URLs for every built-in social network', function (
     ['bluesky', 'https://bsky.app/profile/capell.bsky.social', 'https://bsky.app/profile/capell.bsky.social', 'capell.bsky.social'],
     ['mastodon', 'https://mastodon.social/@capell', 'https://mastodon.social/%40capell', 'capell'],
     ['threads', 'https://www.threads.net/@capell', 'https://threads.net/@capell', 'capell'],
+    ['threads', 'https://www.threads.com/@capell', 'https://threads.net/@capell', 'capell'],
+    ['linkedin', 'https://www.linkedin.com/company/capell/', 'https://linkedin.com/company/capell/', 'capell'],
+    ['linkedin', 'https://www.linkedin.com/school/capell', 'https://linkedin.com/school/capell', 'capell'],
+    ['youtube', 'https://www.youtube.com/channel/UCabcdefghij1234567890', 'https://youtube.com/channel/UCabcdefghij1234567890', 'UCabcdefghij1234567890'],
+    ['youtube', 'https://www.youtube.com/c/capell', 'https://youtube.com/c/capell', 'capell'],
 ]);
 
 it('rejects unsafe and unsupported profile URLs', function (string $value): void {
@@ -72,7 +77,7 @@ it('rejects non-profile routes for networks with root profile paths', function (
 it('requires network-specific profile path prefixes', function (): void {
     $definition = profileNormalizerDefinition('linkedin');
 
-    $definition->normalizer->normalize('https://linkedin.com/company/capell');
+    $definition->normalizer->normalize('https://linkedin.com/jobs/capell');
 })->throws(InvalidArgumentException::class, 'The social profile URL is invalid.');
 
 function profileNormalizerDefinition(string $networkKey): SocialNetworkDefinitionData

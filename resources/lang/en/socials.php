@@ -35,7 +35,10 @@ return [
         'profiles_unavailable' => 'Some selected profiles are unavailable. They may have been removed, disabled or belong to another site. Choose available profiles before saving.',
 
         'custom_links' => 'Page-specific custom links',
+        'custom_link_label' => 'Link text',
+        'custom_link_url' => 'Address (URL)',
         'share_network_keys' => 'Share networks',
+        'share_network_keys_help' => 'Leave empty to use the networks chosen on the Socials page.',
         'inherit' => 'Inherit',
         'icons' => 'Icons',
         'labels' => 'Labels',
@@ -47,7 +50,8 @@ return [
         'end' => 'End',
     ],
     'site_form' => [
-        'moved' => 'Social links are kept on the Socials screen. What you show there is what visitors see.',
+        'edit' => 'Add or edit social links',
+        'none' => 'Your site shows no social links.',
     ],
     'admin' => [
         'navigation' => 'Socials',

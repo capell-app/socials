@@ -11,6 +11,7 @@ use Illuminate\Database\Capsule\Manager as Capsule;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\QueryException;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Events\Dispatcher;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\DB;
@@ -310,5 +311,12 @@ it('enforces a single preference row per site and casts persisted values on the 
     ]);
 
     expect(SocialSitePreferences::query()->where('site_id', 2)->sole()->share_network_keys)->toBe([])
-        ->and((new SocialSitePreferences)->share_network_keys)->toBe([]);
+        ->and((new SocialSitePreferences)->share_network_keys)->toBe([])
+        ->and(fn (): bool => DB::table('social_site_preferences')->insert([
+            'site_id' => 2,
+            'follow_label_style' => 'icons',
+            'follow_open_in_new_tab' => false,
+            'share_label_style' => 'icons',
+            'share_open_in_new_tab' => false,
+        ]))->toThrow(UniqueConstraintViolationException::class);
 });

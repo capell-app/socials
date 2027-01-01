@@ -50,6 +50,7 @@ The network registry, public resolver contract, and typed render data keep profi
 - Canonical share widget output (frontend).
 - Developer registry extensibility (shared).
 - Site-scoped Socials management with admin sidebar menu open (admin).
+- Close-up of the share networks of a site (admin).
 
 ## Works With
 

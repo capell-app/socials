@@ -36,8 +36,8 @@ it('ships distinct readable evidence for every required Socials surface', functi
         $hashes[] = $hash;
     }
 
-    expect($hashes)->toHaveCount(5)
-        ->and(array_values(array_unique($hashes)))->toHaveCount(5);
+    expect($hashes)->toHaveCount(6)
+        ->and(array_values(array_unique($hashes)))->toHaveCount(6);
 });
 
 /** @return array<string, mixed> */

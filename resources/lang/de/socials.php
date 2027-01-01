@@ -34,7 +34,10 @@ return [
         'profiles_none' => 'Für diese Website sind keine aktivierten Profile verfügbar. Konfigurieren Sie die Profile auf der Seite „Soziale Netzwerke“, sofern Sie Zugriff haben, und kehren Sie dann hierher zurück.',
         'profiles_unavailable' => 'Einige ausgewählte Profile sind nicht verfügbar. Sie wurden möglicherweise entfernt, deaktiviert oder gehören zu einer anderen Website. Wählen Sie verfügbare Profile aus, bevor Sie speichern.',
         'custom_links' => 'Seitenspezifische benutzerdefinierte Links',
+        'custom_link_label' => 'Linktext',
+        'custom_link_url' => 'Adresse (URL)',
         'share_network_keys' => 'Netzwerke zum Teilen',
+        'share_network_keys_help' => 'Leer lassen, um die auf der Seite „Soziale Netzwerke“ gewählten Netzwerke zu verwenden.',
         'inherit' => 'Übernehmen',
         'icons' => 'Symbole',
         'labels' => 'Beschriftungen',
@@ -46,7 +49,8 @@ return [
         'end' => 'Ende',
     ],
     'site_form' => [
-        'moved' => 'Die Social-Media-Links stehen jetzt auf der Seite „Soziale Netzwerke“. Besucher sehen, was Sie dort anzeigen.',
+        'edit' => 'Social-Media-Links hinzufügen oder ändern',
+        'none' => 'Ihre Website zeigt keine Social-Media-Links.',
     ],
     'admin' => [
         'navigation' => 'Soziale Netzwerke',

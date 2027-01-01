@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use Capell\Admin\Contracts\Extenders\SiteSchemaExtender;
 use Capell\Core\Facades\CapellCore;
 use Capell\Core\Models\Blueprint;
 use Capell\Core\Models\Language;
@@ -13,7 +12,6 @@ use Capell\Core\Models\Site;
 use Capell\Core\Models\SiteDomain;
 use Capell\Core\Models\Theme;
 use Capell\Socials\Actions\ImportLegacySocialProfilesAction;
-use Capell\Socials\Filament\Extenders\SocialsSiteSchemaExtender;
 use Capell\Socials\Models\SocialProfile;
 use Capell\Socials\Providers\SocialsServiceProvider;
 use Capell\Tests\Support\RenderedDocument;
@@ -58,7 +56,9 @@ function footerSocialLinks(TestResponse $response): array
 
 beforeEach(function (): void {
     Blueprint::factory()->page()->default()->create();
-    Layout::query()->where('key', 'default')->exists() || Layout::factory()->default()->create();
+    if (! Layout::query()->where('key', 'default')->exists()) {
+        Layout::factory()->default()->create();
+    }
 });
 
 it('leaves the social links in the footer as they were while Socials is downloaded, added and turned off', function (): void {
@@ -102,11 +102,4 @@ it('shows in the footer what the owner shows and hides in Socials', function ():
 
     SocialProfile::query()->get()->each->update(['is_enabled' => false]);
     expect(footerSocialLinks(get('http://pottery.example/about')))->toBe([]);
-});
-
-it('says on the site form where the social links are now', function (): void {
-    $extenders = collect(app()->tagged(SiteSchemaExtender::TAG))->filter(fn (mixed $extender): bool => $extender instanceof SocialsSiteSchemaExtender);
-
-    expect($extenders)->toHaveCount(1)
-        ->and(__('capell-socials::socials.site_form.moved'))->toBe('Social links are kept on the Socials screen. What you show there is what visitors see.');
 });
